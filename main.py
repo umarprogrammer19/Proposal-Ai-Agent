@@ -111,6 +111,7 @@ model = OpenAIChatCompletionsModel(
 )
 config = RunConfig(model=model, model_provider=external_agent, tracing_disabled=True)
 
+# Main Agent
 agent = Agent(
     name="Rishta_Bot",
     instructions="""You are Rishta Bot, an advanced matchmaking assistant designed to find the best match for the user based on their custom prompt and provided details.
@@ -199,7 +200,7 @@ Your task is to:
 9. Send the message using the send_whatsapp_message tool.
 10. Confirm the message was sent with: 'Message successfully sent to WhatsApp.'
 """
-
+    # Result
     result = await Runner.run(agent, prompt, run_config=config)
     return result.final_output, pre_filtered_matches
 
